@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The analyzer resolves to MyGenerator's OUTPUT ASSEMBLY, which `dotnet restore`
+         never produces. Without a build, Roslyn creates an UnresolvedAnalyzerReference. -->
+    <ProjectReference Include="../MyGenerator/MyGenerator.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>
